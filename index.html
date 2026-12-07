@@ -166,15 +166,16 @@ footer a{color:#f0d08a}
 
 <script>
 {
-const PARTS={1: ["ses_01_0.mp3", "ses_01_1.mp3", "ses_01_2.mp3"], 2: ["ses_02_0.mp3", "ses_02_1.mp3", "ses_02_2.mp3", "ses_02_3.mp3"], 3: ["ses_03_0.mp3", "ses_03_1.mp3", "ses_03_2.mp3"], 4: ["ses_04_0.mp3", "ses_04_1.mp3"], 5: ["ses_05_0.mp3", "ses_05_1.mp3"], 6: ["ses_06_0.mp3", "ses_06_1.mp3"], 7: ["ses_07_0.mp3", "ses_07_1.mp3"]};
+const PARTS={0: ["ses_00_0.mp3"], 1: ["ses_01_0.mp3", "ses_01_1.mp3", "ses_01_2.mp3"], 2: ["ses_02_0.mp3", "ses_02_1.mp3", "ses_02_2.mp3", "ses_02_3.mp3"], 3: ["ses_03_0.mp3", "ses_03_1.mp3", "ses_03_2.mp3"], 4: ["ses_04_0.mp3", "ses_04_1.mp3"], 5: ["ses_05_0.mp3", "ses_05_1.mp3"], 6: ["ses_06_0.mp3", "ses_06_1.mp3"], 7: ["ses_07_0.mp3", "ses_07_1.mp3"]};
 const V=[
- {n:1,t:"Önsöz, Giriş ve 1. Bölüm",s:"'Lâ İlâhe' Divanında Hesaplaşma",d:"19:59",y:"ifAu1XT31KE",a:"onsoz"},
- {n:2,t:"2. Bölüm",s:"Seni Harekete Geçiren Güç Ne?",d:"24:48",y:"ze2E-X49Ink",a:"b2"},
- {n:3,t:"3. Bölüm",s:"Rıza ve Şükür",d:"19:20",y:"__6jm1yFig0",a:"b3"},
- {n:4,t:"4. Bölüm",s:"Risâlet ve Nübüvvet",d:"13:44",y:"1mTZbYXZrMg",a:"b4"},
- {n:5,t:"5. Bölüm",s:"Tecellînin Hakikati",d:"8:41",y:"VnaT2EBKWxM",a:"b5"},
- {n:6,t:"6. Bölüm",s:"Hakikatin Kozmik Tecellîsi",d:"10:34",y:"l1YPfFLPG5s",a:"b6"},
- {n:7,t:"7. Bölüm",s:"Sünnetullah",d:"7:29",y:"kZob62MC3XM",a:"b7"}];
+ {n:0,t:"Önsöz ve Giriş",s:"Zihindeki İlah ve Mutlak Tevhid Çatışması",d:"4:58",y:"CC0WIr8J55I",a:"onsoz"},
+ {n:1,t:"1. Bölüm",s:"'Lâ İlâhe' Divanında Hesaplaşma",d:"15:01",y:"Xq-KHpfPZVo",a:"b1"},
+ {n:2,t:"2. Bölüm",s:"Seni Harekete Geçiren Güç Ne?",d:"24:48",y:"_THFbo9gDDw",a:"b2"},
+ {n:3,t:"3. Bölüm",s:"Rıza ve Şükür",d:"19:20",y:"cITcIIffHx0",a:"b3"},
+ {n:4,t:"4. Bölüm",s:"Risâlet ve Nübüvvet",d:"13:44",y:"1MLLQojNkrc",a:"b4"},
+ {n:5,t:"5. Bölüm",s:"Tecellînin Hakikati",d:"8:41",y:"5_GGkf7KIpo",a:"b5"},
+ {n:6,t:"6. Bölüm",s:"Hakikatin Kozmik Tecellîsi",d:"10:34",y:"IM767lE-Df8",a:"b6"},
+ {n:7,t:"7. Bölüm",s:"Sünnetullah",d:"7:29",y:"PSeiOULsXZg",a:"b7"}];
 const cards=document.getElementById('cards');
 cards.innerHTML=V.map(v=>`<div class="card" id="ses${v.n}">
  <img src="kapak_0${v.n}.jpg" alt="${v.t}: ${v.s} kapak resmi" loading="lazy" width="640" height="360">
@@ -190,7 +191,7 @@ const TOC=[["onsoz","Önsöz (Mukaddime)","ch"],["giris","Giriş","ch"],["kisim1
 const toc=document.getElementById('toc');
 toc.innerHTML=TOC.map(([id,t,k])=>`<a class="${k}" href="#${id}">${t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}</a>`).join('');
 
-const audioFor={onsoz:1,b1:1,b2:2,b3:3,b4:4,b5:5,b6:6,b7:7};
+const audioFor={onsoz:0,b1:1,b2:2,b3:3,b4:4,b5:5,b6:6,b7:7};
 const art=document.getElementById('metin');
 fetch('kitap.html').then(r=>{if(!r.ok)throw 0;return r.text()}).then(h=>{
  art.innerHTML=h;
