@@ -109,7 +109,7 @@ h2.sec{font-size:clamp(32px,4vw,46px);line-height:1.05;margin:0 0 8px;text-wrap:
 </style>
 <section class="band" id="dinle"><div class="wrap">
  <h2 class="sec">Sesli kitap</h2>
- <p class="note">Kitap 16 bölüm ve Hâtime'den oluşur. Şu an Önsöz, Giriş ve ilk on bölüm dinlenebilir; diğer bölümler en kısa sürede eklenecek. Kitabın tam metnine aşağıdan şimdiden ulaşabilirsiniz. Ayetlerin yalnızca Türkçe mealleri okunmuştur; dipnotlar seslendirmeye dahil edilmemiştir. Seslendirme yapay zekâ sesiyle (ElevenLabs) yapılmıştır.</p>
+ <p class="note">Kitap 16 bölüm ve Hâtime'den oluşur. Şu an Önsöz, Giriş ve ilk on bir bölüm dinlenebilir; diğer bölümler en kısa sürede eklenecek. Kitabın tam metnine aşağıdan şimdiden ulaşabilirsiniz. Ayetlerin yalnızca Türkçe mealleri okunmuştur; dipnotlar seslendirmeye dahil edilmemiştir. Seslendirme yapay zekâ sesiyle (ElevenLabs) yapılmıştır.</p>
  <div class="cards" id="cards"></div>
 </div></section>
 
@@ -166,7 +166,7 @@ footer a{color:#f0d08a}
 
 <script>
 {
-const PARTS={"0": ["ses_00_0.mp3"], "1": ["ses_01_0.mp3", "ses_01_1.mp3", "ses_01_2.mp3"], "2": ["ses_02_0.mp3", "ses_02_1.mp3", "ses_02_2.mp3", "ses_02_3.mp3"], "3": ["ses_03_0.mp3", "ses_03_1.mp3", "ses_03_2.mp3"], "4": ["ses_04_0.mp3", "ses_04_1.mp3"], "5": ["ses_05_0.mp3", "ses_05_1.mp3"], "6": ["ses_06_0.mp3", "ses_06_1.mp3"], "7": ["ses_07_0.mp3", "ses_07_1.mp3"], "8": ["ses_08_0.mp3", "ses_08_1.mp3"], "9": ["ses_09_0.mp3", "ses_09_1.mp3"], "10": ["ses_10_0.mp3", "ses_10_1.mp3", "ses_10_2.mp3"]};
+const PARTS={"0": ["ses_00_0.mp3"], "1": ["ses_01_0.mp3", "ses_01_1.mp3", "ses_01_2.mp3"], "2": ["ses_02_0.mp3", "ses_02_1.mp3", "ses_02_2.mp3", "ses_02_3.mp3"], "3": ["ses_03_0.mp3", "ses_03_1.mp3", "ses_03_2.mp3"], "4": ["ses_04_0.mp3", "ses_04_1.mp3"], "5": ["ses_05_0.mp3", "ses_05_1.mp3"], "6": ["ses_06_0.mp3", "ses_06_1.mp3"], "7": ["ses_07_0.mp3", "ses_07_1.mp3"], "8": ["ses_08_0.mp3", "ses_08_1.mp3"], "9": ["ses_09_0.mp3", "ses_09_1.mp3"], "10": ["ses_10_0.mp3", "ses_10_1.mp3", "ses_10_2.mp3"], "11": ["ses_11_0.mp3", "ses_11_1.mp3", "ses_11_2.mp3"]};
 const V=[
  {n:0,t:"Önsöz ve Giriş",s:"Zihindeki İlah ve Mutlak Tevhid Çatışması",d:"4:58",y:"CC0WIr8J55I",a:"onsoz"},
  {n:1,t:"1. Bölüm",s:"'Lâ İlâhe' Divanında Hesaplaşma",d:"15:01",y:"Xq-KHpfPZVo",a:"b1"},
@@ -178,14 +178,15 @@ const V=[
  {n:7,t:"7. Bölüm",s:"Sünnetullah",d:"7:29",y:"PSeiOULsXZg",a:"b7"},
  {n:8,t:"8. Bölüm",s:"Yegâne Şâri' ve Hâkim Allah",d:"12:01",y:"UVT_t4Jrreo",a:"b8"},
  {n:9,t:"9. Bölüm",s:"Zâhirî Acı, Bâtınî Rahmet",d:"13:50",y:"4AutQEloc9Q",a:"b9"},
- {n:10,t:"10. Bölüm",s:"Şâkirîn ile Birlikte Olmak",d:"15:23",y:"4mkxJcIXQF8",a:"b10"}];
+ {n:10,t:"10. Bölüm",s:"Şâkirîn ile Birlikte Olmak",d:"15:23",y:"4mkxJcIXQF8",a:"b10"},
+ {n:11,t:"11. Bölüm",s:"Nisyan, Hata ve İstiğfâr Döngüsü",d:"15:34",y:"LLK2lHvi4TI",a:"b11"}];
 const cards=document.getElementById('cards');
 cards.innerHTML=V.map(v=>`<div class="card" id="ses${v.n}">
  <img src="kapak_${String(v.n).padStart(2,'0')}.jpg" alt="${v.t}: ${v.s} kapak resmi" loading="lazy" width="640" height="360">
  <div class="in"><div class="meta">${v.t} · ${v.d}</div><h3>${v.s}</h3>
  <audio controls preload="none" data-n="${v.n}" data-i="0" src="${PARTS[v.n][0]}"></audio><div class="meta">${PARTS[v.n].length>1?PARTS[v.n].length+" parça, sırayla kendiliğinden çalar":""}</div>
  <div class="row"><a class="btn" href="https://youtu.be/${v.y}" target="_blank" rel="noopener">YouTube'da izle</a><a class="btn" href="#${v.a}">Metni oku</a></div></div></div>`).join('')+
- `<div class="soon"><b>11. bölüm ve sonrası</b><span>Kalan bölümlerin seslendirmesi hazırlandıkça buraya ve YouTube listesine eklenecek.</span></div>`;
+ `<div class="soon"><b>12. bölüm ve sonrası</b><span>Kalan bölümlerin seslendirmesi hazırlandıkça buraya ve YouTube listesine eklenecek.</span></div>`;
 // bir ses çalarken diğerlerini durdur
 cards.addEventListener('ended',e=>{const a=e.target,n=+a.dataset.n,i=+a.dataset.i+1;if(PARTS[n]&&i<PARTS[n].length){a.dataset.i=i;a.src=PARTS[n][i];a.play().catch(()=>{})}else if(PARTS[n]){a.dataset.i=0;a.src=PARTS[n][0]}},true);
 cards.addEventListener('play',e=>{for(const a of cards.querySelectorAll('audio'))if(a!==e.target)a.pause()},true);
@@ -194,7 +195,7 @@ const TOC=[["onsoz","Önsöz (Mukaddime)","ch"],["giris","Giriş","ch"],["kisim1
 const toc=document.getElementById('toc');
 toc.innerHTML=TOC.map(([id,t,k])=>`<a class="${k}" href="#${id}">${t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}</a>`).join('');
 
-const audioFor={onsoz:0,b1:1,b2:2,b3:3,b4:4,b5:5,b6:6,b7:7,b8:8,b9:9,b10:10};
+const audioFor={onsoz:0,b1:1,b2:2,b3:3,b4:4,b5:5,b6:6,b7:7,b8:8,b9:9,b10:10,b11:11};
 const art=document.getElementById('metin');
 fetch('kitap.html').then(r=>{if(!r.ok)throw 0;return r.text()}).then(h=>{
  art.innerHTML=h;
