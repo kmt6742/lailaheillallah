@@ -109,7 +109,26 @@ h2.sec{font-size:clamp(32px,4vw,46px);line-height:1.05;margin:0 0 8px;text-wrap:
 </style>
 <section class="band" id="dinle"><div class="wrap">
  <h2 class="sec">Sesli kitap</h2>
- <p class="note">Kitap 16 bölüm ve Hâtime'den oluşur. Bütün bölümler dinlenebilir. Kitabın tam metnine aşağıdan ulaşabilirsiniz. Ayetlerin yalnızca Türkçe mealleri okunmuştur; dipnotlar seslendirmeye dahil edilmemiştir. Seslendirme yapay zekâ sesiyle (ElevenLabs) yapılmıştır.</p>
+ <p class="note">Kitap 16 bölüm ve Hâtime'den oluşur. Bütün bölümler dinlenebilir. Kitabın tam metnine aşağıdan ulaşabilirsiniz. Ayetlerin yalnızca Türkçe mealleri okunmuştur; dipnotlar seslendirmeye dahil edilmemiştir. Seslendirme yapay zekâ sesleriyle yapılmıştır (Önsöz–7. bölüm ElevenLabs, 8. bölümden Hâtime'ye kadar Google Gemini).</p>
+<style>
+.all{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:center;margin:0 0 28px;padding:20px;border:1.5px solid var(--line);border-radius:16px;background:rgba(255,255,255,.35)}
+.all .yt{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.all .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.all h3{margin:0 0 8px;font-size:24px}
+.all p{margin:0 0 14px;color:var(--soft)}
+.all .row{display:flex;flex-wrap:wrap;gap:10px}
+.all .btn{color:var(--em)}
+.all .btn.solid{background:var(--em);color:#fff;border-color:var(--em)}
+@media (max-width:760px){.all{grid-template-columns:1fr}}
+</style>
+ <div class="all">
+  <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLENhtu7nI_Hs" title="Lâ İlâhe İllallâh – sesli kitap oynatma listesi" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+  <div>
+   <h3>Bütün kitabı baştan sona dinleyin</h3>
+   <p>Önsöz'den Hâtime'ye 18 bölüm. YouTube listesi sırayla ilerler; aşağıdaki ses oynatıcılarında da bir bölüm bitince sıradaki kendiliğinden başlar.</p>
+   <div class="row"><button class="btn solid" type="button" id="playall">▶ Baştan sona dinle</button><a class="btn" href="https://www.youtube.com/playlist?list=PLENhtu7nI_Hs" target="_blank" rel="noopener">YouTube'da tüm liste</a></div>
+  </div>
+ </div>
  <div class="cards" id="cards"></div>
 </div></section>
 
@@ -177,7 +196,7 @@ const V=[
  {n:6,t:"6. Bölüm",s:"Hakikatin Kozmik Tecellîsi",d:"10:33",y:"IM767lE-Df8",a:"b6"},
  {n:7,t:"7. Bölüm",s:"Sünnetullah",d:"7:29",y:"PSeiOULsXZg",a:"b7"},
  {n:8,t:"8. Bölüm",s:"Yegâne Şâri' ve Hâkim Allah",d:"12:01",y:"UVT_t4Jrreo",a:"b8"},
- {n:9,t:"9. Bölüm",s:"Zâhirî Acı, Bâtınî Rahmet",d:"13:50",y:"4AutQEloc9Q",a:"b9"},
+ {n:9,t:"9. Bölüm",s:"Zâhirî Acı, Bâtınî Rahmet",d:"13:50",y:"4AutQEIoc9Q",a:"b9"},
  {n:10,t:"10. Bölüm",s:"Şâkirîn ile Birlikte Olmak",d:"15:23",y:"4mkxJcIXQF8",a:"b10"},
  {n:11,t:"11. Bölüm",s:"Nisyan, Hata ve İstiğfâr Döngüsü",d:"15:34",y:"LLK2lHvi4TI",a:"b11"},
  {n:12,t:"12. Bölüm",s:"Duanın Hakikati",d:"14:03",y:"DHmtu1B4s2A",a:"b12"},
@@ -195,6 +214,10 @@ cards.innerHTML=V.map(v=>`<div class="card" id="ses${v.n}">
  '';
 // bir ses çalarken diğerlerini durdur
 cards.addEventListener('ended',e=>{const a=e.target,n=+a.dataset.n,i=+a.dataset.i+1;if(PARTS[n]&&i<PARTS[n].length){a.dataset.i=i;a.src=PARTS[n][i];a.play().catch(()=>{})}else if(PARTS[n]){a.dataset.i=0;a.src=PARTS[n][0]}},true);
+
+// bölüm bitince sıradakine geç
+cards.addEventListener('ended',e=>{const a=e.target;if(a.dataset.i&&+a.dataset.i!==0)return;const all=[...cards.querySelectorAll('audio')];const k=all.indexOf(a);if(k>=0&&k+1<all.length){const nx=all[k+1];nx.closest('.card').scrollIntoView({behavior:'smooth',block:'center'});nx.play().catch(()=>{})}},true);
+document.getElementById('playall').addEventListener('click',()=>{const f=cards.querySelector('audio');if(f){f.closest('.card').scrollIntoView({behavior:'smooth',block:'center'});f.play().catch(()=>{})}});
 cards.addEventListener('play',e=>{for(const a of cards.querySelectorAll('audio'))if(a!==e.target)a.pause()},true);
 
 const TOC=[["onsoz","Önsöz (Mukaddime)","ch"],["giris","Giriş","ch"],["kisim1","Birinci Kısım: Lâ İlâhe","part"],["b1","1. 'Lâ İlâhe' Divanında Hesaplaşma","ch"],["b2","2. Seni Harekete Geçiren Güç Ne?","ch"],["b3","3. Rıza ve Şükür","ch"],["kisim2","İkinci Kısım: İllallâh","part"],["b4","4. Risâlet ve Nübüvvet","ch"],["b5","5. Tecellînin Hakikati","ch"],["b6","6. Hakikatin Kozmik Tecellîsi","ch"],["b7","7. Sünnetullah","ch"],["b8","8. Yegâne Şâri' ve Hâkim Allah","ch"],["kisim3","Üçüncü Kısım: Kulun Yolculuğu","part"],["b9","9. Zâhirî Acı, Bâtınî Rahmet","ch"],["b10","10. Şâkirîn ile Birlikte Olmak","ch"],["b11","11. Nisyan, Hata ve İstiğfâr Döngüsü","ch"],["b12","12. Duanın Hakikati","ch"],["b13","13. İhlâs","ch"],["b14","14. Saf Muhabbet ve Salih Amel","ch"],["kisim4","Dördüncü Kısım: Varış","part"],["b15","15. Hiçlik","ch"],["b16","16. Mutlak Ubûdiyyet","ch"],["hatime","Hâtime (Sonsöz)","ch"],["dipnotlar","Dipnotlar","ch"]];
